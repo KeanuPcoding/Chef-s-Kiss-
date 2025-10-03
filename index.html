@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef's Kiss</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Chef's Kiss</h1>
+    <nav>
+      <ul>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Delicious Meals Made Simple</h2>
+    <p>Explore recipes that bring the taste of home to your table.</p>
+  </section>
+
+  <!-- Recipes Section -->
+  <section class="recipes container" id="recipes">
+    <h2>Our Recipes</h2>
+    <div class="recipe-cards">
+      <div class="card">
+        <img src="margheritapizza.jpg" alt="Margherita Pizza">
+        <h3>Margherita Pizza</h3>
+        <p>Classic pizza with fresh tomatoes, mozzarella, and basil.</p>
+      </div>
+      <div class="card">
+        <img src="strawberrycheesecake.jpg" alt="Strawberry Cheesecake">
+        <h3>Strawberry Cheesecake</h3>
+        <p>Creamy cheesecake topped with fresh, juicy strawberries.</p>
+      </div>
+      <div class="card">
+        <img src="chickencurry.jpg" alt="Chicken Curry">
+        <h3>Chicken Curry</h3>
+        <p>Spicy and flavorful chicken curry made with aromatic spices.</p>
+      </div>
+      <div class="card">
+        <img src="beefburger.jpg" alt="Beef Burger">
+        <h3>Beef Burger</h3>
+        <p>Juicy beef patty with fresh veggies and special sauce.</p>
+      </div>
+      <div class="card">
+        <img src="pancakes.jpg" alt="Pancakes">
+        <h3>Pancakes</h3>
+        <p>Fluffy pancakes served with maple syrup and butter.</p>
+      </div>
+      <div class="card">
+        <img src="sushiplatter.jpg" alt="Sushi Platter">
+        <h3>Sushi Platter</h3>
+        <p>Assorted sushi rolls with fresh fish and vegetables.</p>
+      </div>
+      <div class="card">
+        <img src="lasagna.jpg" alt="Lasagna">
+        <h3>Lasagna</h3>
+        <p>Layers of pasta, cheese, and meat baked to perfection.</p>
+      </div>
+      <div class="card">
+        <img src="chocolatelavacake.jpg" alt="Chocolate Lava Cake">
+        <h3>Chocolate Lava Cake</h3>
+        <p>Warm chocolate cake with a gooey molten center.</p>
+      </div>
+      <div class="card">
+        <img src="grilledsalmon.jpg" alt="Grilled Salmon">
+        <h3>Grilled Salmon</h3>
+        <p>Fresh salmon grilled with herbs and lemon.</p>
+      </div>
+      <div class="card">
+        <img src="spaghetticarbonara.jpg" alt="Spaghetti Carbonara">
+        <h3>Spaghetti Carbonara</h3>
+        <p>Creamy pasta with bacon, Parmesan, and a touch of garlic.</p>
+      </div>
+      <div class="card">
+        <img src="tacos.jpg" alt="Tacos">
+        <h3>Tacos</h3>
+        <p>Soft tortillas filled with seasoned meat, cheese, and salsa.</p>
+      </div>
+      <div class="card">
+        <img src="friedrice.jpg" alt="Fried Rice">
+        <h3>Fried Rice</h3>
+        <p>Stir-fried rice with vegetables, egg, and soy sauce.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="about">
+    <p>&copy; 2025 Chef's Kiss. All rights reserved.</p>
+  </footer>
+
+  <!-- Chef Bot -->
+  <div id="chefBot">
+    <div class="chef-hat"></div>
+    <div class="chef-head">
+      <div class="eyes"></div>
+      <div class="mustache"></div>
+    </div>
+    <div class="chef-body"></div>
+    <div id="chefSpeech">Hover over a recipe to get a tip!</div>
+  </div>
+
+  <!-- JS for Chef Speech -->
+  <script>
+    const chefSpeech = document.getElementById('chefSpeech');
+    const cards = document.querySelectorAll('.card');
+
+    const recipeFacts = [
+      "Margherita Pizza: Fresh basil adds amazing flavor!",
+      "Strawberry Cheesecake: Chill it for at least 4 hours for perfect texture.",
+      "Chicken Curry: Let the spices bloom in hot oil for richer taste.",
+      "Beef Burger: Rest the patties 5 min before serving.",
+      "Pancakes: Add a bit of vanilla for extra aroma.",
+      "Sushi Platter: Keep fish super fresh for best taste.",
+      "Lasagna: Layer sauce generously for juicy results.",
+      "Chocolate Lava Cake: Serve immediately for gooey center.",
+      "Grilled Salmon: Brush with lemon for a tangy finish.",
+      "Spaghetti Carbonara: Use fresh eggs for creamy sauce.",
+      "Tacos: Warm the tortillas for authentic flavor.",
+      "Fried Rice: Cold rice works best for non-sticky grains."
+    ];
+
+    cards.forEach((card, index) => {
+      card.addEventListener('mouseenter', () => {
+        chefSpeech.textContent = recipeFacts[index];
+        chefSpeech.style.opacity = 1;
+        chefSpeech.style.transform = 'translateY(-5px)';
+      });
+      card.addEventListener('mouseleave', () => {
+        chefSpeech.style.opacity = 0;
+        chefSpeech.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+
+</body>
+</html>
